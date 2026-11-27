@@ -17,7 +17,7 @@ spec:
       containers:
         - name: wisecow
           image: wisecow:local
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4499
           readinessProbe:
