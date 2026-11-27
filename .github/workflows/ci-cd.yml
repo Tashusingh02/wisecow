@@ -75,7 +75,13 @@ jobs:
       - name: Deploy
         run: |
           sed -i "s|image: wisecow:local|image: ${IMAGE}|" k8s/deployment.yaml
-          kubectl apply -f k8s/
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if kubectl apply -f k8s/; then ok=1; break; fi
+            echo "Apply failed (attempt $i), waiting 10s for the ingress webhook..."
+            sleep 10
+          done
+          [ "$ok" = 1 ] || exit 1
           kubectl rollout status deployment/wisecow --timeout=120s
 
       - name: Test HTTPS
